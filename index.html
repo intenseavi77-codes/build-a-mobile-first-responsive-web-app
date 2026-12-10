@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4F46E5" />
+  <title>StudySprint — Smart Study Planner</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <h1>StudySprint</h1>
+            <span class="local-pill" title="All data is saved in your browser's localStorage — no login needed">
+              No login · Saved locally
+            </span>
+          </div>
+          <p class="brand-subtitle">Smart Study Planner</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          id="clear-sample-btn"
+          class="btn btn-ghost-danger"
+          aria-label="Clear Sample Data"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="3 6 5 6 21 6" />
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+            <path d="M10 11v6" />
+            <path d="M14 11v6" />
+            <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+          </svg>
+          <span>Clear Sample Data</span>
+        </button>
+
+        <button type="button" id="open-log-modal-btn" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </svg>
+          <span>Log Session</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section aria-labelledby="dashboard-heading" class="dashboard-section">
+        <div class="section-heading-row">
+          <h2 id="dashboard-heading">Weekly Goal &amp; Dashboard</h2>
+          <span id="window-range-label" class="window-badge">Last 7 days</span>
+        </div>
+
+        <!-- Weekly Goal Card -->
+        <article class="card goal-card" aria-labelledby="goal-card-title">
+          <div class="goal-header">
+            <div>
+              <h3 id="goal-card-title" class="card-eyebrow">Weekly Study Goal</h3>
+              <div class="goal-summary-line">
+                <span id="goal-hours-readout" class="goal-big-metric">0.0 / 12 hrs</span>
+                <span id="goal-percent-badge" class="percent-pill">0%</span>
+              </div>
+            </div>
+            <button
+              type="button"
+              id="edit-goal-btn"
+              class="btn btn-secondary btn-sm"
+              aria-expanded="false"
+              aria-controls="goal-editor-form"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 20h9" />
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+              </svg>
+              <span>Edit Goal</span>
+            </button>
+          </div>
+
+          <form id="goal-editor-form" class="goal-editor hidden" novalidate>
+            <label for="goal-hours-input" class="sr-only">Weekly goal in hours</label>
+            <div class="goal-input-group">
+              <input
+                id="goal-hours-input"
+                type="number"
+                min="0.5"
+                max="168"
+                step="0.5"
+                inputmode="decimal"
+                required
+              />
+              <span class="input-unit">hrs / week</span>
+            </div>
+            <div class="goal-editor-actions">
+              <button type="submit" class="btn btn-primary btn-sm">Save</button>
+              <button type="button" id="cancel-goal-btn" class="btn btn-ghost btn-sm">Cancel</button>
+            </div>
+          </form>
+
+          <div
+            id="goal-progress-bar"
+            class="progress-track"
+            role="progressbar"
+            aria-label="Weekly study goal progress"
+            aria-valuemin="0"
+            aria-valuemax="12"
+            aria-valuenow="0"
+          >
+            <div id="goal-progress-fill" class="progress-fill" style="width: 0%;"></div>
+          </div>
+
+          <p id="goal-status-text" class="goal-status-text">Log a study session to start your sprint.</p>
+        </article>
+
+        <!-- KPI Row -->
+        <div class="kpi-grid">
+          <!-- Total Hours Last 7 Days -->
+          <article class="card kpi-card" aria-labelledby="total-7d-title">
+            <div class="kpi-header">
+              <h3 id="total-7d-title" class="card-eyebrow">Total Hours (Last 7 Days)</h3>
+              <span class="kpi-icon kpi-icon-indigo" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+              </span>
+            </div>
+            <p id="total-7d-hours" class="kpi-value">0.0 hrs</p>
+            <p id="total-7d-meta" class="kpi-sub">Today + previous 6 days</p>
+          </article>
+
+          <!-- Weakest Subject Card -->
+          <article class="card kpi-card weakest-card" aria-labelledby="weakest-subject-title">
+            <div class="kpi-header">
+              <h3 id="weakest-subject-title" class="card-eyebrow">Weakest Subject</h3>
+              <span class="kpi-icon kpi-icon-amber" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                  <line x1="12" y1="9" x2="12" y2="13" />
+                  <line x1="12" y1="17" x2="12.01" y2="17" />
+                </svg>
+              </span>
+            </div>
+            <div id="weakest-subject-body">
+              <p class="kpi-value">—</p>
+              <p class="kpi-sub">No confidence ratings recorded yet.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Study Time per Subject Chart + Study Logs Grid -->
+        <div class="dashboard-bottom-grid">
+          <article class="card chart-card" aria-labelledby="chart-card-title">
+            <div class="card-header-row">
+              <div>
+                <h3 id="chart-card-title" class="card-title">Study Time per Subject</h3>
+                <p class="card-subtitle">Last 7 days (today + previous 6 days)</p>
+              </div>
+              <div class="segmented-control" role="group" aria-label="Chart type">
+                <button type="button" id="chart-mode-donut" class="seg-btn is-active" aria-pressed="true">Donut</button>
+                <button type="button" id="chart-mode-bar" class="seg-btn" aria-pressed="false">Bar</button>
+              </div>
+            </div>
+            <div id="subject-chart-container" class="chart-container"></div>
+          </article>
+
+          <article class="card logs-card" aria-labelledby="logs-card-title">
+            <div class="card-header-row">
+              <div>
+                <h3 id="logs-card-title" class="card-title">Study Logs</h3>
+                <p id="logs-count-subtitle" class="card-subtitle">Recent recorded sessions</p>
+              </div>
+              <button type="button" id="inline-add-btn" class="btn btn-secondary btn-sm">
+                + Add
+              </button>
+            </div>
+            <div id="study-logs-list" class="logs-list"></div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Log / Edit Study Session Modal -->
+  <div id="log-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="modal-title">Log Study Session</h2>
+        <button type="button" id="close-modal-btn" class="icon-btn" aria-label="Close modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="study-log-form" class="modal-form" novalidate>
+        <input type="hidden" id="log-id-input" value="" />
+
+        <div class="form-field">
+          <label for="log-subject-input">Subject</label>
+          <input
+            id="log-subject-input"
+            type="text"
+            placeholder="e.g., Organic Chemistry"
+            maxlength="60"
+            required
+            autocomplete="off"
+          />
+          <div id="subject-suggestions" class="chip-row" aria-label="Recent subjects"></div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="log-hours-input">Duration (hours)</label>
+            <input
+              id="log-hours-input"
+              type="number"
+              min="0.1"
+              max="24"
+              step="0.1"
+              inputmode="decimal"
+              value="1.0"
+              required
+            />
+          </div>
+          <div class="form-field">
+            <label for="log-date-input">Date</label>
+            <input id="log-date-input" type="date" required />
+          </div>
+        </div>
+
+        <div class="chip-row duration-presets" aria-label="Quick duration presets">
+          <button type="button" class="chip-btn" data-duration="0.5">30m</button>
+          <button type="button" class="chip-btn" data-duration="1">1h</button>
+          <button type="button" class="chip-btn" data-duration="1.5">1.5h</button>
+          <button type="button" class="chip-btn" data-duration="2">2h</button>
+          <button type="button" class="chip-btn" data-duration="3">3h</button>
+        </div>
+
+        <div class="form-field">
+          <span class="field-label">Confidence Rating (1–5)</span>
+          <div class="confidence-picker" role="radiogroup" aria-label="Confidence rating from 1 to 5">
+            <button type="button" class="conf-btn" data-confidence="1" aria-pressed="false">
+              <span class="conf-num">1</span>
+              <span class="conf-txt">Struggling</span>
+            </button>
+            <button type="button" class="conf-btn" data-confidence="2" aria-pressed="false">
+              <span class="conf-num">2</span>
+              <span class="conf-txt">Shaky</span>
+            </button>
+            <button type="button" class="conf-btn is-selected" data-confidence="3" aria-pressed="true">
+              <span class="conf-num">3</span>
+              <span class="conf-txt">Okay</span>
+            </button>
+            <button type="button" class="conf-btn" data-confidence="4" aria-pressed="false">
+              <span class="conf-num">4</span>
+              <span class="conf-txt">Solid</span>
+            </button>
+            <button type="button" class="conf-btn" data-confidence="5" aria-pressed="false">
+              <span class="conf-num">5</span>
+              <span class="conf-txt">Mastered</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="log-topic-input">Topic or Notes <span class="optional-tag">(optional)</span></label>
+          <input
+            id="log-topic-input"
+            type="text"
+            placeholder="e.g., Practice problems Ch. 4"
+            maxlength="100"
+          />
+        </div>
+
+        <p id="form-error-msg" class="form-error hidden" role="alert"></p>
+
+        <div class="modal-actions">
+          <button type="button" id="cancel-modal-btn" class="btn btn-secondary">Cancel</button>
+          <button type="submit" id="save-log-btn" class="btn btn-primary">Save Session</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

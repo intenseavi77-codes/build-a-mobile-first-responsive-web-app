@@ -3,6 +3,19 @@
   "name": "Build a mobile-first, responsive web app",
   "createdAt": "2026-12-10T14:47:36.544Z",
   "filename": "e67c3917-d758-4671-b982-c02c83441f28.json",
-  "geminiStarted": false,
-  "messages": []
+  "geminiStarted": true,
+  "messages": [
+    {
+      "id": "b7de366e-01ca-42af-8abb-7be1a2fda8ce",
+      "role": "user",
+      "content": "Build a mobile-first, responsive web app called StudySprint — Smart Study Planner with no login required and all data persisted in localStorage (pre-loaded with 4 realistic fictional sample study logs from the last 7 days so the dashboard isn't empty on first open, plus a \"Clear Sample Data\" button).\n1. Weekly Goal & Dashboard:\nEditable Weekly Study Goal (hours) with a clean progress bar.\nTotal hours studied in the last 7 days (today + previous 6 days).\nWeakest Subject card based on the lowest recorded confidence rating (1–5).\nStudy Time per Subject bar/donut chart.",
+      "status": "pending",
+      "model": "gemini-3.8-flash-high",
+      "client_type": "gemini-bridge",
+      "parent_message_id": null,
+      "created_at": "2026-12-10T14:48:11.782Z",
+      "sender": "ios",
+      "is_cancelled": false
+    }
+  ]
 }
